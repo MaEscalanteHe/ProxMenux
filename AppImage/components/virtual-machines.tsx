@@ -25,6 +25,7 @@ import { LxcTerminalModal } from "./lxc-terminal-modal"
 import { LxcRemoveDialog } from "./lxc-remove-dialog"
 import lxcFooterStyles from "./lxc-footer.module.css"
 import { PlainLxcCreate } from "./plain-lxc-wizard"
+import { LxcCheckNow } from "./lxc-check-now"
 import { ScriptTerminalModal } from "./script-terminal-modal"
 import { LxcUpdateJobs } from "./lxc-update-jobs"
 import { sortVmRows, useVmListLayout, VmCardTooltip, VmListActions, VmListColumnPicker, VmListGrid, VmListMetric, VmListRow, VmListToolbar, VmListTransfer } from "./vm-list-layout"
@@ -3492,6 +3493,7 @@ export function VirtualMachines() {
               <Server className="h-6 w-6" />
               {t("vmLxc.listTitle")}
             </CardTitle>
+            <LxcCheckNow onFinished={() => void mutate()} />
             {capabilities.admin && !isPbs && <PlainLxcCreate onCreated={() => void mutate()}
               onOpenTerminal={capabilities.terminal ? openLxcTerminal : undefined} />}
           </div>
